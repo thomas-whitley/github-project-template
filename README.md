@@ -53,9 +53,9 @@ Wire native issue dependencies (`Blocked by`) and parent/sub-issue rollups:
 
 ### Three Views (One Audience / One Job Each)
 
-1. **`Roadmap`** *(Table, `Group by: Phase`)* — High-level overview & triage home for epics, reference notes, and unscheduled Phase 2/3 backlog (`Title`, `Status`, `Sub-issues progress`, `Waiting On`, `Target Date`).
-2. **`Wave Board`** *(Board, `Column by: Wave`, `Swimlanes: Stream`, filter `is:open has:wave`)* — 2D execution grid starting at `W1`. Unscheduled epics stay off the board automatically; add `-is:blocked` in the search bar anytime to see only unblocked cards.
-3. **`Timeline`** *(Roadmap, `Group by: Stream`, `Date fields: Wave`, filter `has:wave`)* — Visual waterfall of scheduled tickets with Wave & Milestone markers.
+1. **`Roadmap`** *(Table, `Group by: Phase`, universal 5-column scaffold)* — High-level overview & triage home for epics, reference notes, and unscheduled Phase 2/3 backlog (**`Title` | `Status` | `Health` | `Waiting On` | `Target Date`**). Populate `Health` active-only (Phase 1 items + top-level epics; blank on gated Phase 2/3 sub-issues and reference notes) and seed provisional Wave end dates while pre-sign-off. Collapse gated Phase 2/3 groups or native `>` sub-issue chevrons during active Phase 1 work.
+2. **`Wave Board`** *(Board, `Column by: Wave`, `Swimlanes: Stream`, filter `is:open has:wave`)* — 2D execution grid starting at `W1`. Unscheduled epics and gated Phase 2/3 sub-issues stay off the board automatically; add `-is:blocked` in the search bar anytime to see only unblocked cards.
+3. **`Timeline`** *(Roadmap, `Group by: Stream`, `Date fields: Wave`, filter `has:wave`)* — Visual waterfall of scheduled tickets with Wave & Milestone markers; carries engineering metadata (`Assignees`, `Linked pull requests`, and `Sub-issues progress`).
 
 ## Package Contents
 

@@ -2,11 +2,13 @@
 
 > **Gate / Scope Note:** <Optional release gate, freeze date, or decision link (owner/repo#N).>
 
-## Column Key (`Roadmap` View)
+## Column Key (`Roadmap` View — Universal 5-Column Scaffold)
 
 - **Status:** Workflow stage (`Spec Review` → `Ready` → `In Progress` → `In Dev` → `Done`)
+- **Health:** RAG risk signal (`On Track` / `At Risk` / `Blocked`) — populated active-only (active Phase 1 items and top-level epics; blank on gated Phase 2/3 sub-issues and reference notes)
 - **Waiting On:** What is needed to unblock work (`None` = start now · `Upstream PR` · `Decision` · `Review` · `External` · `Reference`)
-- **Sub-issues progress:** Live rollup across Phase parent epics (`#1`, `#2`)
+- **Target Date:** Locked delivery date or provisional Wave end date (blank on gated future phases & notes; `Sub-issues progress` stays on `Timeline`)
+- **Daily tip:** Collapse gated `Phase 2`/`Phase 3` groups or native `>` sub-issue chevrons in `Roadmap` during active Phase 1 work; `Wave Board` (`is:open has:wave`) and `Timeline` (`has:wave`) automatically show only scheduled tickets.
 
 ## Phase 1 Stream × Wave Matrix (Executable Tickets)
 
