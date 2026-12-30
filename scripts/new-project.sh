@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SOURCE_OWNER="${PROJECT_TEMPLATE_OWNER:-thomas-whitley}"
+SOURCE_OWNER="${PROJECT_TEMPLATE_OWNER:-@me}"
 SOURCE_NUMBER="${PROJECT_TEMPLATE_NUMBER:-1}"
-TARGET_OWNER="${PROJECT_TARGET_OWNER:-thomas-whitley}"
+TARGET_OWNER="${PROJECT_TARGET_OWNER:-@me}"
 LINK_REPO=""
 STREAMS_CSV=""
 TITLE=""
@@ -15,8 +15,8 @@ Usage: new-project.sh "<Project Title>" [options]
 Clone the standard Phases x Streams x Waves GitHub Project Template.
 
 Options:
-  --target-owner <login>   Owner for the new project (default: thomas-whitley)
-  --source-owner <login>   Template project owner (default: thomas-whitley)
+  --target-owner <login>   Owner for the new project (default: @me)
+  --source-owner <login>   Template project owner (default: @me)
   --source-number <num>    Template project number (default: 1)
   --repo <owner/repo>      Link a repository to the newly created project
   --streams <csv>          Rename Stream lanes (comma-separated, up to 4 lanes;
@@ -68,6 +68,10 @@ CREATED_JSON="$(gh project copy "$SOURCE_NUMBER" \
 
 NEW_NUM="$(echo "$CREATED_JSON" | jq -r '.number')"
 NEW_URL="$(echo "$CREATED_JSON" | jq -r '.url')"
+RESOLVED_OWNER="$TARGET_OWNER"
+if [[ "$RESOLVED_OWNER" == "@me" ]]; then
+  RESOLVED_OWNER="$(gh api user --jq '.login')"
+fi
 echo "Created project #${NEW_NUM}: ${NEW_URL}"
 
 if [[ -n "$LINK_REPO" ]]; then
@@ -119,8 +123,9 @@ fi
 cat <<EOF
 
 Next steps:
-  1. Open ${NEW_URL} and verify built-in Workflows (Item closed -> Done, PR merged -> Done, PR linked -> In Progress, Auto-add sub-issues).
-  2. Paste templates/project-readme.md into the project README with your live Stream x Wave matrix and Mermaid dependency graph.
+  1. Open ${NEW_URL} and verify built-in Workflows (Auto-add sub-issues, Auto-close issue, Item added -> Spec Review, Item closed -> Done, Item reopened -> In Progress, PR linked -> In Progress, PR merged -> Done) and Insights charts.
+  2. Paste templates/project-readme.md into the project README with your Exec Charter, Stream x Wave matrix, and Mermaid dependency graph.
   3. Add issues with: gh project item-add ${NEW_NUM} --owner ${TARGET_OWNER} --url <issue-url>
   4. Wire native dependencies with: ./scripts/wire-deps.sh <owner/repo> blocked-by <issue#> <blocker#...>
+  5. Audit Stream x Wave caps (<= 18h) & flow metrics with: node scripts/calibrate-project.mjs --owner ${RESOLVED_OWNER} --project ${NEW_NUM} --engineers 1
 EOF
